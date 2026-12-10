@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rafael Oleques Nunes — Natural Language Processing for Portuguese</title>
+  <meta name="description"
+    content="Rafael Oleques Nunes is a PhD candidate in Computer Science at UFRGS working on Natural Language Processing, with a focus on Portuguese — geology, law, health and language education — with a focus on Portuguese.">
+  <meta name="author" content="Rafael Oleques Nunes">
+
+  <!-- Social preview -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Rafael Oleques Nunes — Natural Language Processing for Portuguese">
+  <meta property="og:description"
+    content="PhD candidate in Computer Science at UFRGS. Natural Language Processing, with a focus on Portuguese: geology, law, health and language education, with a focus on Portuguese.">
+  <meta property="og:image" content="./imagens/profile-illustration.png">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap"
+    rel="stylesheet">
+
+  <!-- Icons -->
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Playfair Display', 'serif'],
+          },
+          colors: {
+            brand: {
+              blue: '#1a73e8',
+              dark: '#202124',
+              gray: '#5f6368',
+              light: '#f8f9fa',
+              surface: '#ffffff'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229, 231, 235, 0.7);
+    }
+
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    section,
+    footer {
+      scroll-margin-top: 5rem;
+    }
+
+    #back-to-top {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease-out, transform 0.25s ease-out;
+      transform: translateY(8px);
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+
+    /* Visible keyboard focus — Tailwind's reset removes the browser default */
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible {
+      outline: 2px solid #1a73e8;
+      outline-offset: 2px;
+      border-radius: 4px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+      z-index: 100;
+    }
+
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      background: #202124;
+      color: #fff;
+      padding: 0.5rem 1rem;
+      border-radius: 9999px;
+      font-size: 0.875rem;
+    }
+
+    .eyebrow {
+      font-size: 0.6875rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    /* The slider keeps a slim visible scrollbar on purpose: hiding it (the
+       previous .no-scrollbar version) removed the only passive cue that more
+       papers existed to the right. */
+    #pub-slider {
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+
+    #pub-slider::-webkit-scrollbar {
+      height: 6px;
+    }
+
+    #pub-slider::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    #pub-slider::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+
+    #pub-slider::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-brand-light text-brand-dark antialiased selection:bg-blue-100 selection:text-blue-900">
+
+  <a href="#main" class="skip-link">Skip to content</a>
+
+  <!-- Navigation -->
+  <nav class="fixed w-full z-50 glass-nav" aria-label="Main">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="#"
+          class="font-semibold text-sm tracking-tight text-brand-dark hover:text-brand-blue transition-colors">
+          Rafael Oleques Nunes
+        </a>
+
+        <div class="hidden md:flex items-center space-x-1">
+          <a href="#about"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">About</a>
+          <a href="#publications"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Publications</a>
+          <a href="#trajectory"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Education</a>
+          <a href="#projects"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Projects</a>
+          <a href="#talks"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Talks</a>
+          <a href="#service"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Service</a>
+          <a href="#contact"
+            class="px-3 py-1.5 text-sm text-brand-gray hover:text-brand-blue rounded-full transition-colors">Contact</a>
+        </div>
+
+        <button onclick="toggleMobileNav()" id="mobile-nav-btn" aria-expanded="false" aria-controls="mobile-nav-panel"
+          aria-label="Open navigation menu"
+          class="md:hidden p-2 text-brand-dark hover:text-brand-blue rounded-full hover:bg-white transition-colors">
+          <span class="material-symbols-rounded text-2xl" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile nav panel -->
+    <div id="mobile-nav-panel" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <div class="px-4 py-3 flex flex-col gap-1">
+        <a href="#about" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">About</a>
+        <a href="#publications" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Publications</a>
+        <a href="#trajectory" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Education</a>
+        <a href="#projects" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Projects</a>
+        <a href="#talks" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Talks</a>
+        <a href="#service" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Service</a>
+        <a href="#contact" onclick="toggleMobileNav()"
+          class="px-3 py-2.5 text-sm text-brand-gray hover:text-brand-blue rounded-lg hover:bg-slate-50">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero / About -->
+  <header id="about" class="pt-28 pb-14 bg-white border-b border-slate-200">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row gap-8 sm:gap-10 items-start">
+
+        <img src="./imagens/profile-illustration.png" alt="Illustrated portrait of Rafael Oleques Nunes" width="160" height="160"
+          class="w-32 h-32 sm:w-40 sm:h-40 rounded-full object-cover shrink-0 ring-1 ring-slate-200">
+
+        <div class="flex-1 min-w-0">
+          <h1 class="text-3xl sm:text-4xl font-serif font-bold text-brand-dark leading-tight">
+            Rafael Oleques Nunes
+          </h1>
+          <p class="mt-1.5 text-brand-gray">
+            PhD candidate in Computer Science · Institute of Informatics, UFRGS
+          </p>
+          <p class="mt-1 text-sm text-slate-500">
+            Advised by <span class="text-brand-dark">Prof. Joel Luís Carbonera</span>
+          </p>
+
+          <div class="mt-5 space-y-3 text-[15px] leading-relaxed text-slate-700 max-w-2xl">
+            <p>
+              I work on <span class="font-semibold text-brand-dark">Natural Language Processing</span>, with a focus
+              on <span class="font-semibold text-brand-dark">Portuguese</span>, in fields that carry their own
+              technical vocabulary and leave very little annotated data behind: geology, law, health, language
+              teaching. Mostly named entity recognition, information extraction and text generation.
+            </p>
+            <p>
+              Two things hold my attention. <span class="font-semibold text-brand-dark">How these systems are
+                evaluated</span>, because a benchmark can quietly stop measuring what it promises. And the
+              <span class="font-semibold text-brand-dark">meeting point between computing and other
+                disciplines</span>, where the questions worth answering usually come from the people who know the
+              domain.
+            </p>
+          </div>
+
+          <!-- Primary links -->
+          <div class="flex flex-wrap gap-2.5 pt-6">
+            <a href="https://scholar.google.com/citations?user=9X-Tqj4AAAAJ&hl=pt-BR" target="_blank" rel="noopener"
+              class="inline-flex items-center px-4 py-2 bg-brand-dark text-white rounded-full text-sm font-medium hover:bg-slate-700 transition-colors"><i
+                class="ai ai-google-scholar text-base mr-2" aria-hidden="true"></i> Google Scholar</a>
+            <a href="https://github.com/RafaelOleques" target="_blank" rel="noopener"
+              class="inline-flex items-center px-4 py-2 bg-white border border-slate-300 text-brand-dark rounded-full text-sm font-medium hover:border-brand-blue hover:text-brand-blue transition-colors"><i
+                class="fab fa-github text-base mr-2" aria-hidden="true"></i> GitHub</a>
+            <a href="https://huggingface.co/ronunes" target="_blank" rel="noopener"
+              class="inline-flex items-center px-4 py-2 bg-white border border-slate-300 text-brand-dark rounded-full text-sm font-medium hover:border-brand-blue hover:text-brand-blue transition-colors"><i
+                class="ai ai-hugging-face text-base mr-2" aria-hidden="true"></i> Models &amp; data</a>
+            <a href="./CV_-_Rafael_Oleques_Nunes.pdf" target="_blank" rel="noopener"
+              class="inline-flex items-center px-4 py-2 bg-white border border-slate-300 text-brand-dark rounded-full text-sm font-medium hover:border-brand-blue hover:text-brand-blue transition-colors"><span
+                class="material-symbols-rounded text-base mr-2" aria-hidden="true">description</span> CV (PDF)</a>
+            <a href="http://lattes.cnpq.br/4389626354460779" target="_blank" rel="noopener"
+              class="inline-flex items-center px-4 py-2 bg-white border border-slate-300 text-brand-dark rounded-full text-sm font-medium hover:border-brand-blue hover:text-brand-blue transition-colors"><i
+                class="ai ai-lattes text-base mr-2" aria-hidden="true"></i> Lattes</a>
+          </div>
+
+          <p class="mt-6 text-sm text-slate-500">
+            <span class="material-symbols-rounded text-base align-text-bottom mr-1" aria-hidden="true">mail</span>
+            <span class="font-mono text-brand-blue">ronunes [at] inf.ufrgs.br</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-14 space-y-16">
+
+    <!-- PUBLICATIONS -->
+    <section id="publications">
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-baseline gap-3">
+          <h2 class="eyebrow">Publications</h2>
+          <span id="pub-count" class="text-xs text-slate-500" aria-live="polite"></span>
+        </div>
+        <div class="flex items-center gap-0.5 bg-slate-100 rounded-full p-0.5" role="group"
+          aria-label="Choose publication layout">
+          <button onclick="setView('cards', this)" aria-pressed="true"
+            class="view-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-brand-dark shadow-sm border border-slate-200 transition-colors"><span
+              class="material-symbols-rounded text-sm" aria-hidden="true">view_carousel</span>Cards</button>
+          <button onclick="setView('list', this)" aria-pressed="false"
+            class="view-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-brand-gray hover:text-brand-dark transition-colors"><span
+              class="material-symbols-rounded text-sm" aria-hidden="true">format_list_bulleted</span>List</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row gap-3 mb-5">
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1 flex-1" id="domain-tabs" role="group"
+          aria-label="Filter publications by domain">
+          <button onclick="setDomainFilter('all', this)" aria-pressed="true"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-dark text-white transition-colors whitespace-nowrap">All</button>
+          <button onclick="setDomainFilter('Geology', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">Geology</button>
+          <button onclick="setDomainFilter('Legal', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">Law</button>
+          <button onclick="setDomainFilter('Health', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">Health</button>
+          <button onclick="setDomainFilter('Education', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">Education</button>
+          <button onclick="setDomainFilter('Humanities', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">Digital
+            Humanities</button>
+          <button onclick="setDomainFilter('General', this)" aria-pressed="false"
+            class="domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap">NLP
+            Methodology</button>
+        </div>
+        <div class="relative sm:w-60">
+          <span class="material-symbols-rounded absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg"
+            aria-hidden="true">search</span>
+          <label for="pub-search" class="sr-only">Search publications</label>
+          <input id="pub-search" type="search" oninput="renderPubs()" placeholder="Search title, author, venue…"
+            class="w-full pl-8 pr-10 py-1.5 rounded-full text-xs border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-brand-blue/30 focus:border-brand-blue transition-all" />
+          <kbd
+            class="hidden sm:block absolute right-2.5 top-1/2 -translate-y-1/2 text-[10px] text-slate-400 border border-slate-200 rounded px-1.5 py-0.5 pointer-events-none">/</kbd>
+        </div>
+      </div>
+
+      <!-- CARDS: horizontal slider. Unlike the previous version it always
+           states its own extent: visible arrows, a scrollbar, a progress rail
+           and an "N of M" readout, so nothing is hidden by accident. -->
+      <div id="pub-cards">
+        <div class="relative">
+          <button id="car-prev" onclick="scrollCarousel(-1)" aria-label="Previous publications"
+            class="hidden md:flex absolute -left-5 top-[88px] z-20 w-9 h-9 bg-white rounded-full shadow-md items-center justify-center text-brand-dark hover:text-brand-blue hover:border-brand-blue transition-colors border border-slate-200 disabled:opacity-0 disabled:pointer-events-none"><span
+              class="material-symbols-rounded text-2xl" aria-hidden="true">chevron_left</span></button>
+          <button id="car-next" onclick="scrollCarousel(1)" aria-label="Next publications"
+            class="hidden md:flex absolute -right-5 top-[88px] z-20 w-9 h-9 bg-white rounded-full shadow-md items-center justify-center text-brand-dark hover:text-brand-blue hover:border-brand-blue transition-colors border border-slate-200 disabled:opacity-0 disabled:pointer-events-none"><span
+              class="material-symbols-rounded text-2xl" aria-hidden="true">chevron_right</span></button>
+
+          <div id="pub-slider" tabindex="0" role="region" aria-label="Publications, scrollable"
+            class="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-3 px-0.5 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand-blue rounded-lg">
+            <!-- injected -->
+          </div>
+        </div>
+
+        <div class="flex items-center gap-4 mt-1">
+          <div class="h-0.5 bg-slate-200 rounded-full flex-1 overflow-hidden">
+            <div id="car-rail" class="h-full bg-brand-blue rounded-full transition-all duration-200" style="width:0%"></div>
+          </div>
+          <span id="car-pos" class="font-mono text-[11px] text-slate-500 shrink-0 tabular-nums" aria-live="polite"></span>
+        </div>
+      </div>
+
+      <!-- LIST: the same papers, scannable top to bottom -->
+      <div id="pub-list" class="hidden">
+        <!-- injected -->
+      </div>
+    </section>
+
+    <!-- TRAJECTORY -->
+    <section id="trajectory">
+      <h2 class="eyebrow mb-6">Education</h2>
+      <div class="grid md:grid-cols-4 gap-6 md:gap-4 mb-12">
+        <!-- Technical HS (oldest, leftmost) -->
+        <div class="relative pl-6 md:pl-0">
+          <div class="hidden md:flex items-center mb-3">
+            <div class="flex-1 h-px bg-transparent"></div>
+            <div class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-300"></div>
+            <div class="flex-1 h-px bg-slate-200"></div>
+          </div>
+          <span class="absolute left-0 top-1.5 md:hidden w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="font-mono text-xs text-slate-400">2013–2016</span>
+          <h3 class="font-semibold text-slate-900 text-[15px] leading-snug mt-1">Technical High School in IT</h3>
+          <p class="text-sm text-slate-500">IFSUL Charqueadas</p>
+        </div>
+        <!-- BSc -->
+        <div class="relative pl-6 md:pl-0">
+          <div class="hidden md:flex items-center mb-3">
+            <div class="flex-1 h-px bg-slate-200"></div>
+            <div class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-300"></div>
+            <div class="flex-1 h-px bg-slate-200"></div>
+          </div>
+          <span class="absolute left-0 top-1.5 md:hidden w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="font-mono text-xs text-slate-400">2018–2023</span>
+          <h3 class="font-semibold text-slate-900 text-[15px] leading-snug mt-1">BSc in Computer Science</h3>
+          <p class="text-sm text-slate-500">UFRGS</p>
+        </div>
+        <!-- MSc -->
+        <div class="relative pl-6 md:pl-0">
+          <div class="hidden md:flex items-center mb-3">
+            <div class="flex-1 h-px bg-slate-200"></div>
+            <div class="w-2.5 h-2.5 shrink-0 rounded-full bg-slate-300"></div>
+            <div class="flex-1 h-px bg-slate-200"></div>
+          </div>
+          <span class="absolute left-0 top-1.5 md:hidden w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+          <span class="font-mono text-xs text-slate-400">2023–2025</span>
+          <h3 class="font-semibold text-slate-900 text-[15px] leading-snug mt-1">MSc in Computer Science</h3>
+          <p class="text-sm text-slate-500">UFRGS</p>
+          <p class="text-xs text-slate-500 mt-1 italic">“Data contamination in specialized NER corpora”</p>
+        </div>
+        <!-- PhD (current, rightmost) -->
+        <div class="relative pl-6 md:pl-0">
+          <div class="hidden md:flex items-center mb-3">
+            <div class="flex-1 h-px bg-slate-200"></div>
+            <div class="w-2.5 h-2.5 shrink-0 rounded-full bg-brand-blue"></div>
+            <div class="flex-1 h-px bg-transparent"></div>
+          </div>
+          <span class="absolute left-0 top-1.5 md:hidden w-2.5 h-2.5 rounded-full bg-brand-blue"></span>
+          <span class="font-mono text-xs text-brand-blue">2025–present</span>
+          <h3 class="font-semibold text-slate-900 text-[15px] leading-snug mt-1">PhD in Computer Science</h3>
+          <p class="text-sm text-slate-500">UFRGS</p>
+          <p class="text-xs text-slate-500 mt-0.5">Advisor: Prof. Joel Luís Carbonera</p>
+          <p class="text-xs text-brand-blue mt-1.5">Currently visiting CIDEHUS, University of Évora</p>
+        </div>
+      </div>
+
+      <!-- ACADEMIC APPOINTMENT -->
+      <h2 class="eyebrow mb-4">Academic appointment</h2>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200 mb-12">
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2026</span>
+          <span class="text-sm text-slate-700">
+            <a href="https://www.ufrgs.br/site/a-ufrgs/corpo-docente/rafael-oleques-nunes/" target="_blank" rel="noopener"
+              class="text-brand-blue hover:underline">Substitute Professor, INF/UFRGS</a> — Algorithms, Programming
+            &amp; Object-Oriented Programming; ranked 1st in the final selection.
+          </span>
+        </li>
+      </ul>
+
+      <!-- AWARDS -->
+      <h2 class="eyebrow mb-4" id="awards">Honors &amp; awards</h2>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200">
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2025</span>
+          <span class="text-sm text-slate-700">Highlight Award (Destaque) — I Salão da Pós-Graduação, UFRGS</span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2025</span>
+          <span class="text-sm text-slate-700">MSc thesis distinction, awarded by the examination committee</span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2016</span>
+          <span class="text-sm text-slate-700">Academic Laureate, IFSUL <span class="text-slate-400">· 2nd place,
+              Programming Marathon</span></span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2015</span>
+          <span class="text-sm text-slate-700">1st place, Exact Sciences Fair <span class="text-slate-400">· 2nd place,
+              Humanities Fair</span></span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- RESEARCH PROJECTS -->
+    <section id="projects">
+      <h2 class="eyebrow mb-5">Research projects</h2>
+      <div class="grid md:grid-cols-2 gap-4 mb-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <span class="eyebrow">Research project</span>
+            <span class="font-mono text-xs text-slate-400">2021–present</span>
+          </div>
+          <h3 class="font-semibold text-lg text-brand-dark mb-1.5">GEORESERVOIR</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Studies the geometry of sedimentary deposits that form
+            oil reservoirs, so that descriptions from different sources can be mapped onto a single conceptual model
+            and queried parametrically. Combines a formal ontology, cognitive vision over seismic and outcrop
+            images, and data mining over the resulting database.</p>
+          <p class="text-xs text-slate-500 mt-3">Coord. Prof. Joel Luís Carbonera — UFRGS, in cooperation with
+            CENPES/Petrobras</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-slate-200 hover:border-slate-300 transition-colors">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <span class="eyebrow">Research project</span>
+            <span class="font-mono text-xs text-slate-400">ongoing</span>
+          </div>
+          <h3 class="font-semibold text-lg text-brand-dark mb-1.5">AI for Celpe-Bras proficiency assessment</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">LLM-based tools for describing
+            Portuguese-as-an-additional-language proficiency and building automated, personalized assessment resources
+            from the Celpe-Bras exam corpus.</p>
+          <p class="text-xs text-slate-500 mt-3">Grupo Avalia — Coord. Profa. Juliana R. Schoffen, UFRGS</p>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <span class="eyebrow">Earlier</span>
+            <span class="font-mono text-xs text-slate-400">2018–2019</span>
+          </div>
+          <h3 class="font-semibold text-[15px] text-brand-dark mb-1">Clinical NLP</h3>
+          <p class="text-sm text-slate-600">Automatic classification of medical information from clinical notes.</p>
+          <p class="text-xs text-slate-500 mt-3">Advisor: Prof. Renata Vieira</p>
+        </div>
+        <div class="bg-white p-5 rounded-xl border border-slate-200">
+          <div class="flex items-baseline justify-between gap-3 mb-2">
+            <span class="eyebrow">Earlier</span>
+            <span class="font-mono text-xs text-slate-400">2016</span>
+          </div>
+          <h3 class="font-semibold text-[15px] text-brand-dark mb-1">ImgDenoising &amp; Advicor</h3>
+          <p class="text-sm text-slate-600">Tools for image noise removal and assistive technology.</p>
+          <p class="text-xs text-slate-500 mt-3">Advisor: Prof. Rodolfo Favaretto</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- INVITED TALKS -->
+    <section id="talks">
+      <h2 class="eyebrow mb-4">Talks &amp; panels</h2>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200">
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">Nov 2026</span>
+          <span class="text-sm text-slate-700">
+            <span class="font-medium text-slate-900">“A IA sabe de quem estamos a falar? O desafio de reconhecer
+              Entidades em Língua Portuguesa”</span> — Seminar at the Universidade Politécnica de Portalegre with
+            Renata Vieira (CIDEHUS, University of Évora), on Portuguese named-entity recognition, NLP, AI and
+            generative models.
+          </span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">Oct 2025</span>
+          <span class="text-sm text-slate-700">
+            Panelist, <span class="font-medium text-slate-900">“Bastidores do Doutorado: Pesquisas e
+              Perspectivas”</span> — <a href="https://www.inf.ufrgs.br/ppgc/ecoa-2025-escola-de-computacao-avancada/"
+              target="_blank" rel="noopener" class="text-brand-blue hover:underline">ECOA 2025</a>, III Escola de
+              Computação Avançada, UFRGS (22–24 October).
+          </span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- SERVICE -->
+    <section id="service">
+      <h2 class="eyebrow mb-4">Service</h2>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200 mb-12">
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2025</span>
+          <span class="text-sm text-slate-700">Co-chair, <a href="https://sites.google.com/view/x-tilic-2025/o-evento"
+              target="_blank" rel="noopener" class="text-brand-blue hover:underline">X TILIC</a> — Workshop de Iniciação
+            Científica em Tecnologia da Informação e da Linguagem Humana</span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">Reviewer</span>
+          <span class="text-sm text-slate-700">
+            <em>Information Processing &amp; Management</em> (Elsevier, 2026) · PROPOR 2026 ·
+            ENIAC 2025, 2026 · ERAMIA 2025, 2026 · BRACIS
+          </span>
+        </li>
+      </ul>
+
+      <h2 class="eyebrow mb-4">Co-supervision</h2>
+      <p class="text-sm text-slate-500 mb-4">Undergraduate theses co-supervised with Prof. Dennis G. Balreira (UFRGS).
+      </p>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200">
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2025</span>
+          <span class="text-sm text-slate-700"><span class="font-medium text-slate-900">João Pedro Kuhn Braun</span> —
+            <span class="text-slate-500 italic">Análise de Modelos de Linguagem para Extração de Entidades Nomeadas em
+              Documentos Médicos em Português</span></span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2025</span>
+          <span class="text-sm text-slate-700"><span class="font-medium text-slate-900">Vitória Colonetti Benedet</span>
+            — <span class="text-slate-500 italic">Desafios na Associação de Imagens e Legendas em Português: Avaliação
+              do modelo CLIP no Conjunto de Dados FM30k</span></span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2024</span>
+          <span class="text-sm text-slate-700"><span class="font-medium text-slate-900">Eduardo Braga Rhoden</span> —
+            <span class="text-slate-500 italic">Exploring active sampling strategies for self-training in named entity
+              recognition</span></span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2024</span>
+          <span class="text-sm text-slate-700"><span class="font-medium text-slate-900">Matheus Stein Aguiar</span> —
+            <span class="text-slate-500 italic">Comparative analysis of the performance of large language models in the
+              classification of legal texts</span></span>
+        </li>
+        <li class="flex flex-col sm:flex-row gap-1 sm:gap-6 py-3">
+          <span class="font-mono text-xs text-slate-400 shrink-0 sm:w-24 sm:pt-0.5">2024</span>
+          <span class="text-sm text-slate-700"><span class="font-medium text-slate-900">Giovani Bombardieri</span> —
+            <span class="text-slate-500 italic">Automatic Generation of a Named Entity Set for Analysis of Political
+              Speeches</span></span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer id="contact" class="bg-brand-dark text-slate-300 py-14">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-8">
+        <div>
+          <h2 class="text-xl font-serif font-semibold text-white">Rafael Oleques Nunes</h2>
+          <p class="mt-1 text-sm text-slate-400">Institute of Informatics, UFRGS — Porto Alegre, Brazil</p>
+          <p class="mt-2 text-sm font-mono text-slate-300">ronunes [at] inf.ufrgs.br</p>
+        </div>
+
+        <div class="flex gap-5 flex-wrap text-slate-400">
+          <a href="https://github.com/RafaelOleques" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="GitHub" title="GitHub"><i
+              class="fab fa-github text-xl" aria-hidden="true"></i></a>
+          <a href="https://www.linkedin.com/in/rafael-oleques" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="LinkedIn" title="LinkedIn"><i
+              class="fab fa-linkedin text-xl" aria-hidden="true"></i></a>
+          <a href="https://scholar.google.com/citations?user=9X-Tqj4AAAAJ&hl=pt-BR" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="Google Scholar" title="Google Scholar"><i
+              class="ai ai-google-scholar text-xl" aria-hidden="true"></i></a>
+          <a href="https://orcid.org/0009-0007-8842-421X" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="ORCID" title="ORCID"><i class="ai ai-orcid text-xl"
+              aria-hidden="true"></i></a>
+          <a href="https://www.semanticscholar.org/author/Rafael-Oleques-Nunes/2312161338" target="_blank"
+            rel="noopener" class="hover:text-white transition-colors" aria-label="Semantic Scholar"
+            title="Semantic Scholar"><i class="ai ai-semantic-scholar text-xl" aria-hidden="true"></i></a>
+          <a href="https://huggingface.co/ronunes" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="Hugging Face" title="Hugging Face"><i
+              class="ai ai-hugging-face text-xl" aria-hidden="true"></i></a>
+          <a href="https://www.researchgate.net/profile/Rafael-Nunes-35" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="ResearchGate" title="ResearchGate"><i
+              class="ai ai-researchgate text-xl" aria-hidden="true"></i></a>
+          <a href="http://lattes.cnpq.br/4389626354460779" target="_blank" rel="noopener"
+            class="hover:text-white transition-colors" aria-label="Lattes CV" title="Lattes CV"><i
+              class="ai ai-lattes text-xl" aria-hidden="true"></i></a>
+        </div>
+      </div>
+
+      <div class="border-t border-slate-800 mt-10 pt-6 text-xs text-slate-500">
+        © 2026 Rafael Oleques Nunes · Last updated December 2026
+      </div>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button id="back-to-top" aria-label="Back to top"
+    class="fixed bottom-6 right-6 z-50 w-11 h-11 rounded-full bg-brand-dark text-white shadow-lg flex items-center justify-center hover:bg-brand-blue transition-colors">
+    <span class="material-symbols-rounded text-xl" aria-hidden="true">arrow_upward</span>
+  </button>
+
+  <!-- Structured data for search engines -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Rafael Oleques Nunes",
+    "jobTitle": "PhD candidate in Computer Science",
+    "email": "mailto:ronunes@inf.ufrgs.br",
+    "affiliation": [
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "Universidade Federal do Rio Grande do Sul (UFRGS)"
+      },
+      {
+        "@type": "ResearchOrganization",
+        "name": "CIDEHUS, Universidade de Évora"
+      }
+    ],
+    "knowsAbout": ["Natural Language Processing", "Named Entity Recognition", "Information Extraction", "Large Language Models", "Portuguese language resources"],
+    "sameAs": [
+      "https://orcid.org/0009-0007-8842-421X",
+      "https://scholar.google.com/citations?user=9X-Tqj4AAAAJ",
+      "https://github.com/RafaelOleques",
+      "https://huggingface.co/ronunes",
+      "https://www.semanticscholar.org/author/Rafael-Oleques-Nunes/2312161338",
+      "https://www.linkedin.com/in/rafael-oleques",
+      "http://lattes.cnpq.br/4389626354460779"
+    ]
+  }
+  </script>
+
+  <script>
+    const publications = [
+      { title: "Understanding the Impact of Label Space Design in Named Entity Recognition", finding: "Across 11 Portuguese and 11 English corpora, factored NER models improve macro-F1 by about six points over joint tagging.", authors: "Rafael Oleques Nunes, Dennis Giovani Balreira, Joel Luís Carbonera", venue: "EACL 2027 (accepted; arXiv preprint)", year: 2027, domains: ["General"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Preprint", image: "./imagens/2027_eacl_label_space.webp", links: [{ n: "arXiv", u: "https://arxiv.org/abs/2612.02263", i: "fas fa-file-alt" }], resources: ["Technique"] },
+      { title: "VaticanBench-MT: Separating Temporal from Domain Effects in Machine Translation Evaluation within a Fixed Institutional Domain", finding: "Uses Vatican texts to disentangle temporal change from domain effects in machine-translation evaluation.", authors: "Gustavo Lopes Tamiosso, Rafael Oleques Nunes, Dennis Giovani Balreira", venue: "EACL 2027 (accepted)", year: 2027, domains: ["General"], tasks: ["Machine Translation", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2027_eacl_vaticanbench.webp", links: [], resources: ["Corpus", "Technique"] },
+      { title: "Time to Rethink NER Splits", finding: "How a corpus is partitioned changes the estimated performance — the default 80-10-10 split is a methodological choice, not a neutral one.", authors: "Vítor Bernardo Silveira Pereira, Rafael Oleques Nunes, Dennis Giovani Balreira", venue: "BRACIS 2026", year: 2026, domains: ["General", "Geology"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2026_bracis_ner_splits.png", links: [{ n: "DOI", u: "https://doi.org/10.1007/978-3-032-39895-6_35", i: "fas fa-file-alt" }, { n: "Code", u: "https://github.com/VitorBSP/ner_splits", i: "fab fa-github" }], resources: ["Code", "Technique"] },
+      { title: "The PROPOR Ecosystem: Structure, Roles, and Evolution of Portuguese-Language NLP", finding: "A bibliometric study of two decades of PROPOR: how the community's themes, structure and impact evolved.", authors: "Rafael O. Nunes, G. L. Tamiosso, P. L. C. de Andrade, M. S. de Aguiar, R. P. de Gouveia, H. Moreira, B. Tavares, L. P. de Gouveia, F. S. F. Paula, A. Spritzer, H. O. Albuquerque, N. F. F. da Silva, E. P. R. S. Pereira, D. G. Balreira, J. L. Carbonera", venue: "PROPOR 2026", year: 2026, domains: ["General"], tasks: ["Survey"], type: "Conference", image: "./imagens/2026_propor_ecosystem.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.34/", i: "fas fa-file-pdf" }], resources: ["Survey"] },
+      { title: "Twenty Years of HAREM: A Reproducible Audit and Reassessment of Portuguese Named Entity Recognition", finding: "Found 153 contaminated sentences in the 20-year-old HAREM split; re-evaluated 13 models and released a decontaminated benchmark.", authors: "Rafael O. Nunes, A. Spritzer, C. M. D. S. Freitas, D. G. Balreira", venue: "PROPOR 2026", year: 2026, domains: ["General"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2026_propor_harem.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.35/", i: "fas fa-file-pdf" }], resources: ["Survey", "Technique"] },
+      { title: "UlyssesLegalNER-Br: from Legislative to Legal, a comprehensive corpus of Brazilian legal documents for Named Entity Recognition", finding: "Extends UlyssesNER-Br with 560 public legal documents covering bills, case law, and laws.", authors: "Hidelberg O. Albuquerque, Ellen Souza, Danilo C. G. Lucena, Héldon J. O. Albuquerque, Nádia F. F. da Silva, Márcio de S. Dias, Rafael O. Nunes, Adriano L. I. Oliveira, André C. P. L. F. de Carvalho", venue: "PROPOR 2026", year: 2026, domains: ["Legal"], tasks: ["NER", "Corpus"], type: "Conference", image: "./imagens/2026_propor_legal_corpus.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.33/", i: "fas fa-file-pdf" }], resources: ["Corpus", "Technique"] },
+      { title: "From Bones to Rocks: A Systematic Evaluation of Specialized Definition Generation for Portuguese", finding: "Evaluates how open LLMs write definitions for technical terms, across two specialist vocabularies — geology and anatomy.", authors: "Rafael Oleques Nunes, Dennis Giovani Balreira, Joel Luís Carbonera", venue: "LREC 2026", year: 2026, domains: ["Geology", "Health"], tasks: ["Text Generation"], type: "Conference", image: "./imagens/2026_lrec_bones_rocks.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.lrec-1.302/", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "Geological Text Summarization Using Generative Large Language Models", finding: "Compares generative models for summarizing Portuguese geological articles.", authors: "Matheus Stein de Aguiar, Rafael Oleques Nunes, Dennis Giovani Balreira", venue: "PROPOR 2026", year: 2026, domains: ["Geology"], tasks: ["Text Generation"], type: "Conference", image: "./imagens/2026_propor_geo_summarization.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.11/", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "Uso de técnicas de Aprendizado de Máquina e Modelos de Língua de Larga Escala para avaliação automática de textos do exame Celpe-Bras", finding: "Compares classical ML and pretrained models for automatically assessing texts from the Celpe-Bras proficiency exam.", authors: "Rafael Oleques Nunes, B. C. Zietolie, R. Z. De Costa, R. B. da Silva, J. V. P. Pacheco, R. Dall'Agnol da Rocha, D. G. Balreira, E. M. Stumpf, J. Schoffen", venue: "PROPOR 2026", year: 2026, domains: ["Education", "Humanities"], tasks: ["Educational NLP", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2026_propor_celpebras.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.85/", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "CorSpell: Introducing a Semiautomatic Tool for Spelling Normalization in Brazilian Portuguese", finding: "A human-in-the-loop tool for spelling normalization across more than 15,000 handwritten Celpe-Bras responses.", authors: "Juliana Schoffen, Dennis Giovani Balreira, Elisa Marchioro Stumpf, Larissa Goulart, Tanara Zingano Kuhn, Rafael Oleques Nunes, Gabriel Ricci Pazzinato, Isadora Dahmer Hanauer, José Henrique de Souza Silva, Luiza Sarmento Divino, Marine Matte", venue: "LREC 2026", year: 2026, domains: ["Education", "Humanities"], tasks: ["Language Resources", "Annotation"], type: "Conference", image: "./imagens/2026_lrec_cor_spell.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.lrec-1.130/", i: "fas fa-file-pdf" }], resources: ["Tool", "Corpus"] },
+      { title: "Evaluating Small Language Models for English–Portuguese Translation: Impact of Model Scale and Quantization", finding: "Benchmarks dozens of small models and quantization schemes for EN→PT, with significance testing rather than a single metric delta.", authors: "Gustavo Lopes Tamiosso, Rafael Oleques Nunes, Dennis Giovani Balreira", venue: "PROPOR 2026", year: 2026, domains: ["General"], tasks: ["Machine Translation", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2026_propor_translation.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.propor-1.94/", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "Challenges in Image-Caption Association in Portuguese: Evaluating the CLIP Model on the FM30k Dataset", finding: "CLIP performs worse in Portuguese than in English; adapting the text encoder recovers a large part of the gap.", authors: "Vitória Colonetti Benedet, Gustavo Lopes Tamiosso, Rafael Oleques Nunes, Dennis Giovani Balreira", venue: "LREC 2026", year: 2026, domains: ["General"], tasks: ["Multimodal", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2026_lrec_fm30k_clip.png", links: [{ n: "PDF", u: "https://aclanthology.org/2026.lrec-1.739/", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "Natural Language Processing in Geology: A Review of Portuguese Language Resources and Techniques", finding: "Reviews the corpora, tools and techniques available for Portuguese geological NLP, and the gaps that remain.", authors: "Rafael Oleques Nunes, A. S. Spritzer, C. M. D. S. Freitas, D. G. Balreira", venue: "Procesamiento del Lenguaje Natural, Vol. 74", year: 2025, domains: ["Geology"], tasks: ["Survey"], type: "Journal", image: "./imagens/2025_pln_geology.png", links: [{ n: "PDF", u: "http://journal.sepln.org/sepln/ojs/ojs/index.php/pln/article/view/6666", i: "fas fa-file-pdf" }], resources: ["Survey"] },
+      { title: "Reconhecimento de Entidades Nomeadas e Vazamento de Dados em Textos Legislativos", finding: "Duplicates and inconsistent annotation in a legal NER corpus inflate reported scores; re-benchmarks after fixing the leak.", authors: "Rafael Oleques Nunes, A. S. Spritzer, C. M. D. S. Freitas, D. G. Balreira", venue: "Linguamática, 16(2)", year: 2024, domains: ["Legal"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Journal", image: "./imagens/2024_linguamatica_legal.png", links: [{ n: "PDF", u: "https://www.linguamatica.com/index.php/linguamatica/article/view/450", i: "fas fa-file-pdf" }, { n: "Corpus", u: "https://github.com/Convenio-Camara-dos-Deputados/ulyssesner-br-propor/tree/main/PL-corpus_v2", i: "fas fa-database" }, { n: "Code", u: "https://github.com/RafaelOleques/NERLinguamatica2024", i: "fab fa-github" }], resources: ["Corpus", "Code"] },
+      { title: "An Evaluation of Large Language Models for Geological Named Entity Recognition", finding: "Compares BERTimbau and XLM-RoBERTa across 30 geological entity classes on GeoCorpus-3.", authors: "Rafael Oleques Nunes, A. Spritzer, D. G. Balreira, C. M. Freitas, J. L. Carbonera", venue: "IEEE ICTAI 2024", year: 2024, domains: ["Geology"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2024_ictai_geology.png", links: [{ n: "Paper", u: "https://ieeexplore.ieee.org/document/10849508", i: "fas fa-file-alt" }, { n: "Corpus", u: "https://huggingface.co/datasets/ronunes/GeoCorpus-3v2", i: "fas fa-database" }, { n: "Code", u: "https://github.com/RafaelOleques/geoner_ictai2024", i: "fab fa-github" }], resources: ["Corpus", "Code"] },
+      { title: "An Ensemble of LLMs finetuned with LoRA for NER in Portuguese legal documents", finding: "LoRA fine-tuning plus LLM ensembles reach competitive legal NER at a fraction of the usual training cost.", authors: "Rafael Oleques Nunes, Letícia Maria Puttlitz, Antônio Oss Boll, A. Spritzer, C. M. Freitas, D. G. Balreira, A. R. Tavares", venue: "BRACIS 2024", year: 2024, domains: ["Legal"], tasks: ["NER"], type: "Conference", image: "./imagens/2024_bracis_ensemble.png", links: [{ n: "PDF", u: "https://link.springer.com/chapter/10.1007/978-3-031-79029-4_9", i: "fas fa-file-pdf" }], resources: ["Technique"] },
+      { title: "Assessing European and Brazilian Portuguese LLMs for NER in specialised domains", finding: "European and Brazilian variants of Portuguese measurably change NER results on legal and historical corpora.", authors: "Rafael Oleques Nunes, Joaquim Santos, A. Spritzer, D. G. Balreira, C. M. Freitas, F. Olival, H. F. Cameron, R. Vieira", venue: "BRACIS 2024", year: 2024, domains: ["Legal", "Humanities"], tasks: ["NER", "Evaluation & Benchmarking"], type: "Conference", image: "./imagens/2024_bracis_assessing.png", links: [{ n: "PDF", u: "https://link.springer.com/chapter/10.1007/978-3-031-79029-4_15", i: "fas fa-file-pdf" }], resources: [] },
+      { title: "Ancient Greek's New Technological Muse: Extracting Topoi in the Anacreontea with LLMs", finding: "Classifies Anacreontea poems into topoi with LLMs, releasing an annotated Greek–Portuguese corpus.", authors: "Rafael Oleques Nunes, J. G. Zandoná, J. V. Maia, A. Spritzer, D. G. Balreira, C. M. Freitas", venue: "SEMISH 2024", year: 2024, domains: ["Humanities"], tasks: ["Information Extraction"], type: "Conference", image: "./imagens/2024_semish_greek.png", links: [{ n: "PDF", u: "https://sol.sbc.org.br/index.php/semish/article/view/29353/29158", i: "fas fa-file-pdf" }, { n: "Corpus", u: "https://huggingface.co/datasets/ronunes/anacreontea", i: "fas fa-database" }, { n: "Code", u: "https://github.com/RafaelOleques/anacreontea", i: "fab fa-github" }], resources: ["Corpus", "Code"] },
+      { title: "Out of Sesame Street: A Study of Portuguese Legal NER Through In-Context Learning", finding: "Uses in-context learning with a Portuguese LLM for legal NER, testing how consistent the extractions are.", authors: "Rafael Oleques Nunes, A. S. Spritzer, C. M. D. S. Freitas, D. G. Balreira", venue: "ICEIS 2024", year: 2024, domains: ["Legal"], tasks: ["NER"], type: "Conference", image: "./imagens/2024_iceis_sesame.png", links: [{ n: "Paper", u: "https://www.scitepress.org/Papers/2024/126247/126247.pdf", i: "fas fa-file-alt" }, { n: "Code", u: "https://github.com/RafaelOleques/ICEIS_2024_-_ICL_Legislative_NER", i: "fab fa-github" }], resources: ["Code", "Technique"] },
+      { title: "A Named Entity Recognition Approach for Portuguese Legislative Texts Using Self-Learning", finding: "Self-learning with active sampling turns unlabeled legislative bills into training signal.", authors: "Rafael Oleques Nunes, D. G. Balreira, A. S. Spritzer, C. M. D. S. Freitas", venue: "PROPOR 2024", year: 2024, domains: ["Legal"], tasks: ["NER"], type: "Conference", image: "./imagens/2024_propor_selflearning.png", links: [{ n: "PDF", u: "https://aclanthology.org/2024.propor-1.30/", i: "fas fa-file-pdf" }, { n: "Model", u: "https://huggingface.co/ronunes/bertimbau-base-ulyssesner_br-bcod-self_learning", i: "fas fa-brain" }], resources: ["Model", "Technique"] },
+      { title: "Jornalismo de Dados: transformação digital na produção de notícias", finding: "Examines data journalism as an emerging practice in newsrooms.", authors: "H. Bilo, Rafael Oleques Nunes, D. M. de Castro, D. A. C. Barone", venue: "WICS 2023", year: 2023, domains: ["Humanities"], tasks: ["Survey"], type: "Workshop", image: "./imagens/2023_wics_jornalismo.png", links: [{ n: "PDF", u: "https://sol.sbc.org.br/index.php/wics/article/view/24832", i: "fas fa-file-pdf" }], resources: [] },
+      { title: "MeSHx-notes: web-system for clinical notes", finding: "A web system that extends MeSH terms with word embeddings to surface concepts in clinical notes.", authors: "Rafael Oleques Nunes, J. E. Soares, H. D. dos Santos, R. Vieira", venue: "AIH 2019", year: 2019, domains: ["Health"], tasks: ["Information Extraction"], type: "Workshop", image: "./imagens/2019_aih_meshx.png", links: [{ n: "Link", u: "https://link.springer.com/chapter/10.1007/978-3-030-12738-1_1", i: "fas fa-link" }, { n: "Code", u: "https://github.com/nlp-pucrs/meshx-notes", i: "fab fa-github" }], resources: ["Code"] }
+    ];
+
+    const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+    /* ---------- Publications: one dataset, two views ----------
+       No thematic grouping. Cards (slider) is the default; List is the same
+       papers stacked. Both read from the same filtered array. */
+    let activeDomain = 'all';
+    let view = 'cards';            // 'cards' | 'list'
+    let lastFiltered = [];
+
+    const VIEW_ON = "view-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-white text-brand-dark shadow-sm border border-slate-200 transition-colors";
+    const VIEW_OFF = "view-tab inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-brand-gray hover:text-brand-dark transition-colors";
+
+    function setView(mode, btn) {
+      view = mode;
+      document.querySelectorAll('.view-tab').forEach(b => {
+        const on = b === btn;
+        b.className = on ? VIEW_ON : VIEW_OFF;
+        b.setAttribute('aria-pressed', String(on));
+      });
+      document.getElementById('pub-cards').classList.toggle('hidden', mode !== 'cards');
+      document.getElementById('pub-list').classList.toggle('hidden', mode !== 'list');
+      renderPubs();
+    }
+
+    function setDomainFilter(domain, btn) {
+      activeDomain = domain;
+      document.querySelectorAll('.domain-tab').forEach(b => {
+        b.className = "domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white text-brand-gray border border-slate-300 hover:border-slate-400 transition-colors whitespace-nowrap";
+        b.setAttribute('aria-pressed', 'false');
+      });
+      btn.className = "domain-tab px-3.5 py-1.5 rounded-full text-xs font-semibold bg-brand-dark text-white transition-colors whitespace-nowrap";
+      btn.setAttribute('aria-pressed', 'true');
+      renderPubs();
+    }
+
+    /* Bold the site owner in the author string so his position in the list
+       (first author vs. middle) is visible without reading it. */
+    const ME = /(Rafael\s+(?:O\.|Oleques)\s+Nunes)/g;
+    const authorsHtml = a => esc(a).replace(ME, '<span class="font-semibold text-slate-700">$1</span>');
+
+    function linkRow(pub, cls) {
+      return pub.links.map(l =>
+        `<a href="${l.u}" target="_blank" rel="noopener" class="${cls}"><i class="${l.i}" aria-hidden="true"></i>${l.n}</a>`
+      ).join('<span class="text-slate-300" aria-hidden="true">·</span>');
+    }
+
+    function paperTitle(pub) {
+      const title = esc(pub.title);
+      return pub.links.length
+        ? `<a href="${pub.links[0].u}" target="_blank" rel="noopener" class="hover:text-brand-blue transition-colors">${title}</a>`
+        : title;
+    }
+
+    function renderPubs() {
+      let filtered = publications.slice();
+      if (activeDomain !== 'all') filtered = filtered.filter(p => p.domains.includes(activeDomain));
+      const q = (document.getElementById('pub-search').value || '').trim().toLowerCase();
+      if (q) filtered = filtered.filter(p => (p.title + ' ' + p.authors + ' ' + p.venue + ' ' + p.finding).toLowerCase().includes(q));
+      filtered.sort((a, b) => b.year - a.year);
+      lastFiltered = filtered;
+
+      const counter = document.getElementById('pub-count');
+      counter.textContent = filtered.length === 0
+        ? 'no papers'
+        : filtered.length + (filtered.length === 1 ? ' paper' : ' papers');
+
+      renderCards(filtered);
+      renderList(filtered);
+      updateCarouselUI();
+    }
+
+    function renderCards(items) {
+      const slider = document.getElementById('pub-slider');
+      if (!items.length) {
+        slider.innerHTML = `<p class="text-sm text-slate-500 py-10">No publications match this filter.</p>`;
+        return;
+      }
+      slider.innerHTML = items.map(pub => `
+        <article class="w-[300px] md:w-[360px] shrink-0 snap-start bg-white rounded-xl border border-slate-200 hover:border-slate-300 transition-colors flex flex-col overflow-hidden">
+          <div class="relative w-full aspect-video">
+            ${pub.image
+              ? `<img src="${pub.image}" alt="" loading="lazy" decoding="async" width="360" height="203"
+                   class="w-full h-full object-cover bg-slate-50">`
+              : `<div class="w-full h-full bg-gradient-to-br from-slate-100 to-slate-200 flex items-center justify-center" aria-hidden="true">
+                   <span class="font-mono text-xs font-semibold tracking-widest text-brand-blue uppercase">${esc(pub.venue)}</span>
+                 </div>`}
+            <span class="absolute top-3 right-3 rounded-md bg-brand-dark text-white border border-white/60 px-2.5 py-1 font-mono text-xs font-bold shadow-md">${pub.year}</span>
+          </div>
+          <div class="p-4 flex flex-col flex-1">
+            <p class="text-[10px] font-semibold uppercase tracking-wider text-slate-500">
+              ${esc(pub.venue)} <span class="font-mono text-slate-400">${pub.year}</span>
+            </p>
+            <h3 class="text-sm font-semibold text-brand-dark leading-snug mt-1.5">
+              ${paperTitle(pub)}
+            </h3>
+            <p class="text-xs text-slate-600 mt-2 leading-relaxed">${esc(pub.finding)}</p>
+            <div class="mt-auto pt-3 flex flex-wrap items-center gap-2">
+              ${linkRow(pub, 'inline-flex items-center gap-1 text-[11px] text-slate-500 hover:text-brand-blue transition-colors')}
+            </div>
+          </div>
+        </article>`).join('');
+    }
+
+    function renderList(items) {
+      const list = document.getElementById('pub-list');
+      if (!items.length) {
+        list.innerHTML = `<p class="text-sm text-slate-500 py-10">No publications match this filter.</p>`;
+        return;
+      }
+      list.innerHTML = `<ul class="divide-y divide-slate-100 border-t border-slate-200">` + items.map(pub => `
+        <li class="py-4">
+          <h3 class="text-[15px] font-semibold text-brand-dark leading-snug">
+            ${paperTitle(pub)}
+          </h3>
+          <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">${esc(pub.finding)}</p>
+          <p class="text-xs text-slate-500 mt-1.5 leading-relaxed">${authorsHtml(pub.authors)}</p>
+          <p class="text-xs text-slate-500 mt-0.5"><span class="font-mono text-slate-400">${pub.year}</span> · <span class="italic">${esc(pub.venue)}</span></p>
+          <div class="flex flex-wrap items-center gap-2.5 mt-2">
+            ${linkRow(pub, 'inline-flex items-center gap-1.5 text-xs text-slate-500 hover:text-brand-blue transition-colors')}
+          </div>
+        </li>`).join('') + `</ul>`;
+    }
+
+    /* ---------- Carousel: always announce how much there is ---------- */
+    function scrollCarousel(direction) {
+      const slider = document.getElementById('pub-slider');
+      const card = slider.querySelector('article');
+      const step = card ? card.getBoundingClientRect().width + 20 : 320;
+      slider.scrollBy({ left: direction * step * 2, behavior: 'smooth' });
+    }
+
+    function updateCarouselUI() {
+      const slider = document.getElementById('pub-slider');
+      const rail = document.getElementById('car-rail');
+      const pos = document.getElementById('car-pos');
+      const prev = document.getElementById('car-prev');
+      const next = document.getElementById('car-next');
+      if (!slider || !rail) return;
+
+      const total = lastFiltered.length;
+      const max = slider.scrollWidth - slider.clientWidth;
+
+      if (!total || max <= 1) {
+        rail.style.width = '100%';
+        rail.style.marginLeft = '0%';
+        pos.textContent = total ? `all ${total}` : '';
+        prev.disabled = next.disabled = true;
+        return;
+      }
+
+      // Derive the visible window from the cards actually inside the viewport
+      // instead of from an assumed card width — this stays correct at the end
+      // of the track, where the last page is only partially scrolled.
+      const box = slider.getBoundingClientRect();
+      const cards = [...slider.querySelectorAll('article')];
+      const visible = cards
+        .map((c, i) => [i, c.getBoundingClientRect()])
+        .filter(([, r]) => r.right > box.left + 4 && r.left < box.right - 4)
+        .map(([i]) => i);
+
+      const first = (visible.length ? visible[0] : 0) + 1;
+      const last = (visible.length ? visible[visible.length - 1] : 0) + 1;
+
+      rail.style.width = Math.max(8, Math.min(100, (slider.clientWidth / slider.scrollWidth) * 100)) + '%';
+      rail.style.marginLeft = (slider.scrollLeft / slider.scrollWidth) * 100 + '%';
+      pos.textContent = `${first}–${last} of ${total}`;
+      prev.disabled = slider.scrollLeft <= 2;
+      next.disabled = slider.scrollLeft >= max - 2;
+    }
+
+    /* ---------- Nav ---------- */
+    function toggleMobileNav() {
+      const panel = document.getElementById('mobile-nav-panel');
+      const btn = document.getElementById('mobile-nav-btn');
+      const open = panel.classList.toggle('hidden') === false;
+      btn.setAttribute('aria-expanded', String(open));
+    }
+
+    // Note: exclude the bare "#" logo link — document.querySelector('#') throws
+    // a SyntaxError and would abort the whole script.
+    const navLinks = document.querySelectorAll('nav a[href^="#"]:not([href="#"])');
+    const spySections = Array.from(navLinks)
+      .map(l => { try { return document.querySelector(l.getAttribute('href')); } catch (e) { return null; } })
+      .filter(Boolean);
+
+    function updateActiveNav() {
+      if (!spySections.length) return;
+      let current = spySections[0];
+      spySections.forEach(sec => { if (window.scrollY + 110 >= sec.offsetTop) current = sec; });
+      navLinks.forEach(l => {
+        const match = l.getAttribute('href') === '#' + current.id;
+        l.classList.toggle('text-brand-blue', match);
+        l.classList.toggle('text-brand-gray', !match);
+      });
+    }
+
+    /* ---------- Init ---------- */
+    function init() {
+      renderPubs();
+      updateActiveNav();
+
+      // Keep the position readout honest for every way of moving the slider:
+      // arrows, trackpad swipe, dragging the scrollbar, or arrow keys.
+      const slider = document.getElementById('pub-slider');
+      slider.addEventListener('scroll', updateCarouselUI, { passive: true });
+      window.addEventListener('resize', updateCarouselUI, { passive: true });
+      slider.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight') { e.preventDefault(); scrollCarousel(1); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); scrollCarousel(-1); }
+      });
+
+      window.addEventListener('scroll', updateActiveNav, { passive: true });
+
+      const backToTop = document.getElementById('back-to-top');
+      window.addEventListener('scroll', () => {
+        backToTop.classList.toggle('visible', window.scrollY > 600);
+      }, { passive: true });
+      backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+      // "/" focuses the publication search
+      document.addEventListener('keydown', e => {
+        if (e.key === '/' && !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) {
+          e.preventDefault();
+          document.getElementById('pub-search').focus();
+        }
+      });
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', init);
+    } else {
+      init();
+    }
+  </script>
+</body>
+
+</html>
